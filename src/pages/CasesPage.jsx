@@ -37,7 +37,7 @@ function CasesPage() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line/35 bg-surface/78 backdrop-blur-2xl">
         <nav className="mx-auto flex h-20 max-w-frame items-center justify-between px-6 md:px-16">
           <a
-            className="font-display text-lg font-bold tracking-[-0.05em] text-ink outline-none transition hover:text-blue focus-visible:ring-4 focus-visible:ring-blue/30"
+            className="py-2 font-display text-lg font-bold tracking-[-0.05em] text-ink outline-none transition hover:text-blue focus-visible:ring-4 focus-visible:ring-blue/30"
             href="#"
             onClick={(e) => {
               e.preventDefault();
@@ -114,7 +114,7 @@ function CasesPage() {
           </p>
           <a
             data-cursor="primary"
-            className="mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-whats px-8 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-whats-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40"
+            className="mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-whats px-8 font-mono text-xs md:text-[11px] font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-whats-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40"
             href={whatsappBudgetUrl}
             rel="noreferrer"
             target="_blank"
@@ -127,7 +127,7 @@ function CasesPage() {
       </main>
 
       <a
-        className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex min-h-14 items-center justify-center gap-3 rounded-full bg-whats font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink shadow-[0_18px_40px_-16px_rgba(26,28,29,0.55)] transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40 md:hidden"
+        className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex min-h-14 items-center justify-center gap-3 rounded-full bg-whats font-mono text-xs md:text-[11px] font-bold uppercase tracking-[0.18em] text-ink shadow-[0_18px_40px_-16px_rgba(26,28,29,0.55)] transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40 md:hidden"
         href={whatsappBudgetUrl}
         rel="noreferrer"
         target="_blank"
