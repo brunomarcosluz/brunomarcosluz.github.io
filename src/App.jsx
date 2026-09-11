@@ -55,6 +55,20 @@ const caseData = [
     labelKeys: ["labelApp", "labelBeautyTech", "labelConversion"],
   },
   {
+    name: "Ambitie",
+    url: "https://www.ambitie.com.br/",
+    typeKey: "typeCompany",
+    year: "2025",
+    sumKey: "sumAmbitie",
+    preview: "/cases/ambitie.webp",
+    imagePosition: "object-[16%_0%]",
+    altKey: "altAmbitie",
+    palette: "from-[#0b0d17] via-[#151a2e] to-[#f5a623]",
+    size: "md:col-span-4",
+    ratio: "aspect-square md:aspect-[3/4]",
+    labelKeys: ["labelOwnCompany", "labelSystems", "labelAutomation"],
+  },
+  {
     name: "Atitude Som e Luz",
     url: "https://www.atitudesomeluz.com.br/",
     typeKey: "typeCorporate",
@@ -63,8 +77,8 @@ const caseData = [
     preview: "/cases/atitude.webp",
     altKey: "altAtitude",
     palette: "from-[#071615] via-[#123330] to-[#63d4d0]",
-    size: "md:col-span-4",
-    ratio: "aspect-square md:aspect-[3/4]",
+    size: "md:col-span-5",
+    ratio: "aspect-square md:aspect-[4/5]",
     labelKeys: ["labelInstitutional", "labelEvents", "labelB2B"],
   },
   {
@@ -76,8 +90,8 @@ const caseData = [
     preview: "/cases/nyjulia.webp",
     altKey: "altNyJulia",
     palette: "from-[#2b211d] via-[#a56d56] to-[#f1cdbf]",
-    size: "md:col-span-5",
-    ratio: "aspect-square md:aspect-[4/5]",
+    size: "md:col-span-7",
+    ratio: "aspect-[16/10]",
     labelKeys: ["labelBeauty", "labelBrand", "labelLocal"],
   },
   {
@@ -229,7 +243,7 @@ function ProjectPreview({ item, t }) {
     >
       <img
         alt={t(item.altKey)}
-        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.035]"
+        className={`h-full w-full object-cover ${item.imagePosition ?? "object-top"} transition duration-500 group-hover:scale-[1.035]`}
         decoding="async"
         height="1080"
         loading="eager"
@@ -315,7 +329,7 @@ function AllCaseRow({ item, index, t }) {
         <div className="spotlight-exclude relative aspect-[16/10] overflow-hidden rounded-2xl bg-paper-mid shadow-ambient md:col-span-3">
           <img
             alt={t(item.altKey)}
-            className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
+            className={`h-full w-full object-cover ${item.imagePosition ?? "object-top"} transition duration-500 group-hover:scale-[1.04]`}
             decoding="async"
             height="1080"
             loading="lazy"
@@ -480,6 +494,12 @@ function AppContent() {
             initial="hidden"
             animate="visible"
           >
+            <motion.p
+              className="mb-6 font-mono text-[11px] uppercase tracking-[0.28em] text-ink-soft"
+              variants={heroFadeUp}
+            >
+              {t("heroEyebrow")}
+            </motion.p>
             <motion.h1
               className="max-w-4xl font-display text-5xl font-bold leading-[0.94] tracking-[-0.065em] text-ink sm:text-6xl md:text-7xl lg:text-[92px]"
               variants={heroFadeUp}

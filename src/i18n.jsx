@@ -7,14 +7,15 @@ const pt = {
   navAbout: "Sobre",
   navQuote: "Orçamento no WhatsApp",
 
+  heroEyebrow: "Bruno Luz · Fundador da Ambitie",
   heroTitle: "Sua empresa é séria. Seu site devia parecer.",
   heroSubtitle:
     "Construo sites e sistemas sob medida — a mesma abordagem que transformou uma solução personalizada da Ny Julia Braids no produto Tô de Trança, hoje usado por mais de 251 clientes em todo o Brasil.",
   heroCTA: "Chamar no WhatsApp",
   heroCTANote: "Resposta no mesmo dia · sem compromisso",
   heroSecondary: "Ver preços",
-  heroBadgeTag: "Especialidade",
-  heroBadgeTitle: "Design & Engenharia",
+  heroBadgeTag: "Fundador e sócio",
+  heroBadgeTitle: "Ambitie",
 
   statClients: "251+",
   statClientsLabel: "clientes usam o Tô de Trança",
@@ -25,11 +26,11 @@ const pt = {
 
   clientsLabel: "Projetos no ar para",
 
-  waDefault: "Olá, vim pelo site gostaria de solicitar um orçamento",
+  waDefault: "Olá, Bruno! Vim pelo site e gostaria de solicitar um orçamento",
   waTier(name) {
-    return `Olá, vim pelo site e quero um orçamento de: ${name}`;
+    return `Olá, Bruno! Vim pelo site e quero um orçamento de: ${name}`;
   },
-  waSystem: "Olá, vim pelo site e quero conversar sobre um sistema sob medida",
+  waSystem: "Olá, Bruno! Vim pelo site e quero conversar sobre um sistema sob medida",
 
   casesTag: "Portfolio selecionado",
   casesTitle: "Casos Selecionados",
@@ -60,7 +61,7 @@ const pt = {
 
   aboutTitle: "Sobre mim",
   aboutDescription:
-    "Muitas empresas possuem sites que funcionam apenas como 'cartões de visita' caros e ineficientes. Como fundador da Ambitie, meu trabalho é mudar esse cenário. Aos 24 anos, aplico minha expertise no desenvolvimento de sistemas hospitalares de alta complexidade para criar soluções digitais que realmente movem o ponteiro do seu faturamento. Acredito que a tecnologia deve trabalhar para você, e não o contrário. Por isso, foco em desenvolver ferramentas que transmitem confiança imediata e facilitam a jornada de compra do seu cliente, do primeiro clique ao agendamento final.",
+    "Muitas empresas possuem sites que funcionam apenas como 'cartões de visita' caros e ineficientes. Como fundador e sócio-proprietário da Ambitie, meu trabalho é mudar esse cenário — e é pela Ambitie que atendo cada cliente, pessoalmente. Aos 24 anos, aplico minha expertise no desenvolvimento de sistemas hospitalares de alta complexidade para criar soluções digitais que realmente movem o ponteiro do seu faturamento. Acredito que a tecnologia deve trabalhar para você, e não o contrário. Por isso, foco em desenvolver ferramentas que transmitem confiança imediata e facilitam a jornada de compra do seu cliente, do primeiro clique ao agendamento final.",
 
   testiTag: "Recomendações no LinkedIn",
   testiTitle: "Quem já trabalhou comigo",
@@ -121,9 +122,9 @@ const pt = {
   contactProof:
     "De uma solução personalizada a um produto usado por 251+ clientes em todo o Brasil — é esse nível de solidez que construo pro seu negócio.",
   contactCTA: "Falar no WhatsApp",
-  contactCTANote: "Resposta rápida, direto comigo — sem formulário.",
+  contactCTANote: "Você fala direto com o Bruno, da Ambitie — sem formulário.",
 
-  footerCopy: "© 2026 Bruno Luz. Built with precision.",
+  footerCopy: "© 2026 Bruno Luz · Ambitie. Built with precision.",
   footerInsta: "Instagram",
   footerLinkedin: "LinkedIn",
   footerX: "X",
@@ -131,6 +132,7 @@ const pt = {
   footerGit: "GitHub",
 
   typeMarketplace: "Marketplace App",
+  typeCompany: "Tech Company",
   typeCorporate: "Corporate Site",
   typeBrand: "Brand Website",
   typeEditorial: "Editorial Portfolio",
@@ -151,9 +153,14 @@ const pt = {
   labelLanding: "Landing",
   labelOffer: "Oferta",
   labelVideo: "Vídeo",
+  labelOwnCompany: "Empresa própria",
+  labelSystems: "Sistemas",
+  labelAutomation: "Automação",
 
   sumTodetranca:
     "De solução personalizada para a Ny Julia Braids a produto próprio, hoje usado por mais de 251 clientes em todo o Brasil.",
+  sumAmbitie:
+    "A empresa que fundei e pela qual atendo meus clientes: sistemas sob medida, automações e posicionamento digital para pequenos empresários.",
   sumAtitude:
     "Site institucional para uma operação audiovisual que precisa transmitir estrutura, precisão e capacidade técnica.",
   sumNyJulia:
@@ -164,6 +171,7 @@ const pt = {
     "Landing page de campanha para cortes de pregação, com planos, prova de resultado e CTA direto para compra.",
 
   altTodetranca: "Preview do site Tô de Trança",
+  altAmbitie: "Preview do site da Ambitie",
   altAtitude: "Preview do site Atitude Som e Luz",
   altNyJulia: "Preview do site Ny Julia Braids",
   altLeticia: "Preview do site Letícia Borges",
@@ -177,14 +185,15 @@ const en = {
   navAbout: "About",
   navQuote: "Get a quote on WhatsApp",
 
+  heroEyebrow: "Bruno Luz · Founder of Ambitie",
   heroTitle: "Your company is serious. Your website should look it.",
   heroSubtitle:
     "I build custom websites and systems — the same approach that turned a bespoke solution for Ny Julia Braids into the Tô de Trança product, now used by 251+ clients across Brazil.",
   heroCTA: "Message on WhatsApp",
   heroCTANote: "Same-day reply · no obligation",
   heroSecondary: "See pricing",
-  heroBadgeTag: "Expertise",
-  heroBadgeTitle: "Design & Engineering",
+  heroBadgeTag: "Founder & partner",
+  heroBadgeTitle: "Ambitie",
 
   statClients: "251+",
   statClientsLabel: "clients use Tô de Trança",
@@ -195,11 +204,11 @@ const en = {
 
   clientsLabel: "Live projects for",
 
-  waDefault: "Hi, I found you through your website and would like a quote",
+  waDefault: "Hi Bruno! I found you through your website and would like a quote",
   waTier(name) {
-    return `Hi, I found you through your website and would like a quote for: ${name}`;
+    return `Hi Bruno! I found you through your website and would like a quote for: ${name}`;
   },
-  waSystem: "Hi, I found you through your website and would like to talk about a custom system",
+  waSystem: "Hi Bruno! I found you through your website and would like to talk about a custom system",
 
   casesTag: "Selected portfolio",
   casesTitle: "Selected Cases",
@@ -230,7 +239,7 @@ const en = {
 
   aboutTitle: "About me",
   aboutDescription:
-    "Many companies have websites that function only as expensive, inefficient digital business cards. As the founder of Ambitie, my work is to change that. At 24, I apply my expertise in developing highly complex hospital systems to create digital solutions that genuinely move your revenue needle. I believe technology should work for you, not the other way around. That is why I focus on building tools that communicate immediate trust and make your customer's buying journey easier, from the first click to the final booking.",
+    "Many companies have websites that function only as expensive, inefficient digital business cards. As founder and co-owner of Ambitie, my work is to change that — and it's through Ambitie that I serve every client, personally. At 24, I apply my expertise in developing highly complex hospital systems to create digital solutions that genuinely move your revenue needle. I believe technology should work for you, not the other way around. That is why I focus on building tools that communicate immediate trust and make your customer's buying journey easier, from the first click to the final booking.",
 
   testiTag: "LinkedIn recommendations",
   testiTitle: "People who've worked with me",
@@ -291,9 +300,9 @@ const en = {
   contactProof:
     "From a custom solution to a product used by 251+ clients across Brazil — that's the level of solidity I build for your business.",
   contactCTA: "Talk on WhatsApp",
-  contactCTANote: "Fast reply, direct with me — no forms.",
+  contactCTANote: "You talk directly to Bruno from Ambitie — no forms.",
 
-  footerCopy: "© 2026 Bruno Luz. Built with precision.",
+  footerCopy: "© 2026 Bruno Luz · Ambitie. Built with precision.",
   footerInsta: "Instagram",
   footerLinkedin: "LinkedIn",
   footerX: "X",
@@ -301,6 +310,7 @@ const en = {
   footerGit: "GitHub",
 
   typeMarketplace: "Marketplace App",
+  typeCompany: "Tech Company",
   typeCorporate: "Corporate Site",
   typeBrand: "Brand Website",
   typeEditorial: "Editorial Portfolio",
@@ -321,9 +331,14 @@ const en = {
   labelLanding: "Landing",
   labelOffer: "Offer",
   labelVideo: "Video",
+  labelOwnCompany: "Own company",
+  labelSystems: "Systems",
+  labelAutomation: "Automation",
 
   sumTodetranca:
     "From a bespoke solution for Ny Julia Braids to its own product, now used by 251+ clients across Brazil.",
+  sumAmbitie:
+    "The company I founded and through which I serve my clients: custom systems, automation, and digital positioning for small business owners.",
   sumAtitude:
     "Corporate site for an audiovisual operation that needs to convey structure, precision, and technical capability.",
   sumNyJulia:
@@ -334,6 +349,7 @@ const en = {
     "Campaign landing page for sermon clips, with plans, proof of results, and a direct CTA to purchase.",
 
   altTodetranca: "Preview of Tô de Trança website",
+  altAmbitie: "Preview of Ambitie website",
   altAtitude: "Preview of Atitude Som e Luz website",
   altNyJulia: "Preview of Ny Julia Braids website",
   altLeticia: "Preview of Letícia Borges website",

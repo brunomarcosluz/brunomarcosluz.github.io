@@ -12,7 +12,9 @@ describe("App", () => {
 
     expect(screen.getByLabelText("Solicitar orçamento pelo WhatsApp")).toHaveAttribute(
       "href",
-      "https://wa.me/5519996234059?text=Ol%C3%A1%2C%20vim%20pelo%20site%20gostaria%20de%20solicitar%20um%20or%C3%A7amento",
+      `https://wa.me/5519996234059?text=${encodeURIComponent(
+        "Olá, Bruno! Vim pelo site e gostaria de solicitar um orçamento",
+      )}`,
     );
   });
 
@@ -50,7 +52,7 @@ describe("App", () => {
     expect(tierLinks[3]).toHaveAttribute(
       "href",
       `https://wa.me/5519996234059?text=${encodeURIComponent(
-        "Olá, vim pelo site e quero um orçamento de: Site institucional",
+        "Olá, Bruno! Vim pelo site e quero um orçamento de: Site institucional",
       )}`,
     );
   });
