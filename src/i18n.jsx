@@ -4,13 +4,13 @@ const pt = {
   navCases: "Cases",
   navServices: "Serviços",
   navAbout: "Sobre",
-  navQuote: "Solicitar orçamento",
+  navQuote: "Orçamento no WhatsApp",
 
-  heroTitle:
-    "Transformo sua presença digital em uma máquina de autoridade e vendas.",
+  heroTitle: "Sua empresa é séria. Seu site devia parecer.",
   heroSubtitle:
-    "Construo sites, apps e landing pages com rigor visual, performance e clareza comercial para negócios que não podem parecer improvisados.",
-  heroCTA: "Iniciar projeto",
+    "Construo sites e sistemas sob medida — a mesma abordagem que transformou uma solução personalizada da Ny Julia Braids no produto Tô de Trança, hoje usado por mais de 251 clientes em todo o Brasil.",
+  heroCTA: "Chamar no WhatsApp",
+  heroCTANote: "Resposta no mesmo dia · sem compromisso",
   heroCases: "Ver cases",
 
   marqueeLabel: "Tecnologia testada em campo",
@@ -49,7 +49,10 @@ const pt = {
 
   contactTag: "Próximo projeto",
   contactTitle: "Pronto para elevar o nível do seu negócio?",
+  contactProof:
+    "De uma solução personalizada a um produto usado por 251+ clientes em todo o Brasil — é esse nível de solidez que construo pro seu negócio.",
   contactCTA: "Falar no WhatsApp",
+  contactCTANote: "Resposta rápida, direto comigo — sem formulário.",
 
   footerCopy: "© 2026 Bruno Luz. Built with precision.",
   footerInsta: "Instagram",
@@ -80,7 +83,7 @@ const pt = {
   labelVideo: "Vídeo",
 
   sumTodetranca:
-    "Produto digital para o ecossistema de tranças, com experiência pensada para descoberta, confiança e conversão.",
+    "De solução personalizada para a Ny Julia Braids a produto próprio, hoje usado por mais de 251 clientes em todo o Brasil.",
   sumAtitude:
     "Site institucional para uma operação audiovisual que precisa transmitir estrutura, precisão e capacidade técnica.",
   sumNyJulia:
@@ -101,13 +104,13 @@ const en = {
   navCases: "Cases",
   navServices: "Services",
   navAbout: "About",
-  navQuote: "Get a quote",
+  navQuote: "Get a quote on WhatsApp",
 
-  heroTitle:
-    "Turning your digital presence into an authority and sales machine.",
+  heroTitle: "Your company is serious. Your website should look it.",
   heroSubtitle:
-    "I build websites, apps and landing pages with visual rigor, performance and commercial clarity for businesses that can't afford to look improvised.",
-  heroCTA: "Start project",
+    "I build custom websites and systems — the same approach that turned a bespoke solution for Ny Julia Braids into the Tô de Trança product, now used by 251+ clients across Brazil.",
+  heroCTA: "Message on WhatsApp",
+  heroCTANote: "Same-day reply · no obligation",
   heroCases: "View cases",
 
   marqueeLabel: "Field-tested technology",
@@ -146,7 +149,10 @@ const en = {
 
   contactTag: "Next project",
   contactTitle: "Ready to level up your business?",
+  contactProof:
+    "From a custom solution to a product used by 251+ clients across Brazil — that's the level of solidity I build for your business.",
   contactCTA: "Talk on WhatsApp",
+  contactCTANote: "Fast reply, direct with me — no forms.",
 
   footerCopy: "© 2026 Bruno Luz. Built with precision.",
   footerInsta: "Instagram",
@@ -177,7 +183,7 @@ const en = {
   labelVideo: "Video",
 
   sumTodetranca:
-    "Digital product for the braid ecosystem, with an experience designed for discovery, trust, and conversion.",
+    "From a bespoke solution for Ny Julia Braids to its own product, now used by 251+ clients across Brazil.",
   sumAtitude:
     "Corporate site for an audiovisual operation that needs to convey structure, precision, and technical capability.",
   sumNyJulia:

@@ -433,6 +433,12 @@ function AppContent() {
                 {t("heroCases")}
               </a>
             </motion.div>
+            <motion.p
+              className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft"
+              variants={heroFadeUp}
+            >
+              {t("heroCTANote")}
+            </motion.p>
           </motion.div>
 
           <motion.div
@@ -579,6 +585,9 @@ function AppContent() {
           <h2 className="mx-auto max-w-4xl font-display text-5xl font-bold leading-none tracking-[-0.06em] md:text-7xl">
             {t("contactTitle")}
           </h2>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-ink-soft md:text-lg">
+            {t("contactProof")}
+          </p>
           <a
             data-cursor="primary"
             className="mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-ink px-8 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/35"
@@ -589,6 +598,9 @@ function AppContent() {
             {t("contactCTA")}
             <ArrowIcon />
           </a>
+          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">
+            {t("contactCTANote")}
+          </p>
         </section>
       </main>
 
