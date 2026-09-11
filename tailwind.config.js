@@ -13,6 +13,8 @@ export default {
         "line": "#c7c6ca",
         "blue": "#146ef1",
         "blue-deep": "#0056c5",
+        whats: "#25d366",
+        "whats-deep": "#1ebe5b",
       },
       fontFamily: {
         display: ["Geist", "Arial", "sans-serif"],

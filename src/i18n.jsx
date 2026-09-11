@@ -3,6 +3,7 @@ import React, { createContext, useCallback, useContext, useRef, useState } from 
 const pt = {
   navCases: "Cases",
   navServices: "Serviços",
+  navPricing: "Preços",
   navAbout: "Sobre",
   navQuote: "Orçamento no WhatsApp",
 
@@ -11,10 +12,24 @@ const pt = {
     "Construo sites e sistemas sob medida — a mesma abordagem que transformou uma solução personalizada da Ny Julia Braids no produto Tô de Trança, hoje usado por mais de 251 clientes em todo o Brasil.",
   heroCTA: "Chamar no WhatsApp",
   heroCTANote: "Resposta no mesmo dia · sem compromisso",
-  heroCases: "Ver cases",
+  heroSecondary: "Ver preços",
+  heroBadgeTag: "Especialidade",
+  heroBadgeTitle: "Design & Engenharia",
 
-  marqueeLabel: "Tecnologia testada em campo",
-  marqueeTag: "Rigor técnico absoluto",
+  statClients: "251+",
+  statClientsLabel: "clientes usam o Tô de Trança",
+  statYears: "6+ anos",
+  statYearsLabel: "de experiência com sistemas",
+  statDays: "7 dias",
+  statDaysLabel: "pro seu site ficar no ar",
+
+  clientsLabel: "Projetos no ar para",
+
+  waDefault: "Olá, vim pelo site gostaria de solicitar um orçamento",
+  waTier(name) {
+    return `Olá, vim pelo site e quero um orçamento de: ${name}`;
+  },
+  waSystem: "Olá, vim pelo site e quero conversar sobre um sistema sob medida",
 
   casesTag: "Portfolio selecionado",
   casesTitle: "Casos Selecionados",
@@ -30,22 +45,76 @@ const pt = {
     return `${String(n).padStart(2, "0")} trabalhos publicados`;
   },
 
-  servicesTag: "Proposta de valor",
+  servicesTag: "O que você recebe",
   servicesDesc:
-    "Não apenas criamos sites. Desenvolvemos ativos digitais projetados para escalar operações e solidificar a percepção de valor da sua marca.",
+    "Não entrego só um site bonito. Entrego um ativo que passa confiança, carrega rápido e leva o cliente direto pro seu WhatsApp.",
   sDesignTitle: "Design que vende",
   sDesignText:
-    "Interfaces meticulosamente desenhadas para converter. Aplicamos princípios de psicologia visual e hierarquia tipográfica suíça para guiar a atenção do usuário.",
-  sTechTitle: "Robustez Técnica",
+    "Layout pensado pra guiar o visitante até o contato: hierarquia clara, prova no lugar certo e um botão impossível de ignorar.",
+  sTechTitle: "Robustez técnica",
   sTechText:
-    "Código limpo, performance otimizada e arquitetura escalável. Experiência comprovada em sistemas críticos para garantir estabilidade absoluta.",
+    "Experiência em sistemas hospitalares críticos aplicada ao seu projeto: código limpo, rápido e estável.",
   sClarityTitle: "Clareza comercial",
   sClarityText:
-    "Eliminamos o jargão técnico. Entregamos soluções focadas em métricas reais de negócios, alinhando o produto digital aos seus objetivos financeiros.",
+    "Sem jargão técnico. Você fala direto comigo, entende cada etapa e sabe exatamente pelo que está pagando.",
 
   aboutTitle: "Sobre mim",
   aboutDescription:
     "Muitas empresas possuem sites que funcionam apenas como 'cartões de visita' caros e ineficientes. Como fundador da Ambitie, meu trabalho é mudar esse cenário. Aos 24 anos, aplico minha expertise no desenvolvimento de sistemas hospitalares de alta complexidade para criar soluções digitais que realmente movem o ponteiro do seu faturamento. Acredito que a tecnologia deve trabalhar para você, e não o contrário. Por isso, foco em desenvolver ferramentas que transmitem confiança imediata e facilitam a jornada de compra do seu cliente, do primeiro clique ao agendamento final.",
+
+  testiTag: "Recomendações no LinkedIn",
+  testiTitle: "Quem já trabalhou comigo",
+  testiVerify: "Ver no LinkedIn",
+  t1Quote:
+    "Bruno é um grande desenvolvedor — cria com facilidade, técnica e precisão, alcançando resultados incríveis no desenvolvimento de aplicações e integrações.",
+  t1Body:
+    "Sua contribuição vai além do código: ele se envolve profundamente nos projetos, oferece sugestões pertinentes e mantém o time motivado mesmo em momentos críticos. […] Recomendo com total confiança!",
+  t1Role: "Coordenadora de Relacionamento Médico e Multiprofissional",
+  t1Context: "Trabalhou com Bruno · mai 2025",
+  t2Quote:
+    "Bruno possui sólida competência técnica, contribuindo tanto para a parte de design e front-end quanto no desenvolvimento do back-end.",
+  t2Body:
+    "Além disso, destaco suas soft skills, bem como alto nível de comprometimento e senso de responsabilidade. Sua organização e disciplina proporcionaram […] a segurança para a equipe em geral.",
+  t2Role: "Senior Data Engineer @ CI&T",
+  t2Context: "Trabalhou com Bruno no mesmo time · mai 2022",
+
+  processTag: "Como funciona",
+  processTitle: "Do primeiro oi ao site no ar.",
+  step1Title: "Conversa no WhatsApp",
+  step1Text:
+    "Você me conta o objetivo do negócio. Eu faço as perguntas certas pra entender o que precisa ser construído.",
+  step2Title: "Proposta fechada",
+  step2Text:
+    "Escopo, prazo e valor definidos antes de começar. Sem surpresa no meio do caminho.",
+  step3Title: "Entrega",
+  step3Text:
+    "Sites no ar em 7 dias. Sistemas sob medida em 2 a 3 meses, conforme a complexidade.",
+
+  pricingTag: "Investimento",
+  pricingTitle: "Preço claro antes da primeira conversa.",
+  pricingDesc:
+    "Valores de referência. O orçamento final depende do escopo — mas você já chega sabendo onde está.",
+  pLandingName: "Landing page",
+  pLandingDesc: "Uma página focada em vender uma oferta ou captar contatos.",
+  pProName: "Site profissional",
+  pProDesc:
+    "Pra negócio que precisa ser encontrado e passar confiança logo no primeiro acesso.",
+  pClinicName: "Site para clínica",
+  pClinicDesc:
+    "Especialidades, equipe e um caminho direto pro agendamento do paciente.",
+  pInstName: "Site institucional",
+  pInstDesc:
+    "Pra empresa que precisa parecer do tamanho que é e fechar contratos maiores.",
+  pFeatured: "Ideal para empresas",
+  pDelivery: "Entrega em 7 dias",
+  pCTA: "Quero este",
+  pIncludes:
+    "Todos incluem: design sob medida · versão pro celular · botão direto pro seu WhatsApp · entrega em 7 dias",
+  pSystemName: "Sistemas sob medida",
+  pSystemPrice: "Sob consulta",
+  pSystemDesc:
+    "Da ideia ao produto — como o Tô de Trança, que nasceu como solução personalizada e hoje atende mais de 251 clientes. Prazo de 2 a 3 meses, conforme a complexidade.",
+  pSystemCTA: "Conversar sobre meu sistema",
 
   contactTag: "Próximo projeto",
   contactTitle: "Pronto para elevar o nível do seu negócio?",
@@ -57,6 +126,7 @@ const pt = {
   footerCopy: "© 2026 Bruno Luz. Built with precision.",
   footerInsta: "Instagram",
   footerLinkedin: "LinkedIn",
+  footerX: "X",
   footerWhats: "WhatsApp",
   footerGit: "GitHub",
 
@@ -103,6 +173,7 @@ const pt = {
 const en = {
   navCases: "Cases",
   navServices: "Services",
+  navPricing: "Pricing",
   navAbout: "About",
   navQuote: "Get a quote on WhatsApp",
 
@@ -111,10 +182,24 @@ const en = {
     "I build custom websites and systems — the same approach that turned a bespoke solution for Ny Julia Braids into the Tô de Trança product, now used by 251+ clients across Brazil.",
   heroCTA: "Message on WhatsApp",
   heroCTANote: "Same-day reply · no obligation",
-  heroCases: "View cases",
+  heroSecondary: "See pricing",
+  heroBadgeTag: "Expertise",
+  heroBadgeTitle: "Design & Engineering",
 
-  marqueeLabel: "Field-tested technology",
-  marqueeTag: "Absolute technical rigor",
+  statClients: "251+",
+  statClientsLabel: "clients use Tô de Trança",
+  statYears: "6+ years",
+  statYearsLabel: "building systems",
+  statDays: "7 days",
+  statDaysLabel: "to get your site live",
+
+  clientsLabel: "Live projects for",
+
+  waDefault: "Hi, I found you through your website and would like a quote",
+  waTier(name) {
+    return `Hi, I found you through your website and would like a quote for: ${name}`;
+  },
+  waSystem: "Hi, I found you through your website and would like to talk about a custom system",
 
   casesTag: "Selected portfolio",
   casesTitle: "Selected Cases",
@@ -130,22 +215,76 @@ const en = {
     return `${String(n).padStart(2, "0")} published works`;
   },
 
-  servicesTag: "Value proposition",
+  servicesTag: "What you get",
   servicesDesc:
-    "We don't just create websites. We develop digital assets designed to scale operations and solidify your brand's perceived value.",
+    "I don't just deliver a pretty website. I deliver an asset that builds trust, loads fast, and takes customers straight to your WhatsApp.",
   sDesignTitle: "Design that sells",
   sDesignText:
-    "Interfaces meticulously designed to convert. We apply visual psychology principles and Swiss typographic hierarchy to guide user attention.",
-  sTechTitle: "Technical Robustness",
+    "Layouts built to guide visitors to contact: clear hierarchy, proof in the right place, and a button impossible to ignore.",
+  sTechTitle: "Technical robustness",
   sTechText:
-    "Clean code, optimized performance, and scalable architecture. Proven experience in critical systems to guarantee absolute stability.",
+    "Experience with critical hospital systems applied to your project: clean, fast, and stable code.",
   sClarityTitle: "Commercial clarity",
   sClarityText:
-    "We eliminate technical jargon. We deliver solutions focused on real business metrics, aligning the digital product with your financial objectives.",
+    "No technical jargon. You talk directly to me, understand every step, and know exactly what you're paying for.",
 
   aboutTitle: "About me",
   aboutDescription:
     "Many companies have websites that function only as expensive, inefficient digital business cards. As the founder of Ambitie, my work is to change that. At 24, I apply my expertise in developing highly complex hospital systems to create digital solutions that genuinely move your revenue needle. I believe technology should work for you, not the other way around. That is why I focus on building tools that communicate immediate trust and make your customer's buying journey easier, from the first click to the final booking.",
+
+  testiTag: "LinkedIn recommendations",
+  testiTitle: "People who've worked with me",
+  testiVerify: "View on LinkedIn",
+  t1Quote:
+    "Bruno is a great developer — he builds with ease, technique, and precision, achieving incredible results in application and integration development.",
+  t1Body:
+    "His contribution goes beyond code: he gets deeply involved in projects, offers relevant suggestions, and keeps the team motivated even in critical moments. […] I recommend him with complete confidence!",
+  t1Role: "Medical & Multidisciplinary Relations Coordinator",
+  t1Context: "Worked with Bruno · May 2025",
+  t2Quote:
+    "Bruno has solid technical skills, contributing to design and front-end as well as back-end development.",
+  t2Body:
+    "I'd also highlight his soft skills, along with a high level of commitment and sense of responsibility. His organization and discipline gave […] the whole team a sense of security.",
+  t2Role: "Senior Data Engineer @ CI&T",
+  t2Context: "Worked with Bruno on the same team · May 2022",
+
+  processTag: "How it works",
+  processTitle: "From first hello to a live site.",
+  step1Title: "Chat on WhatsApp",
+  step1Text:
+    "You tell me your business goal. I ask the right questions to understand what needs to be built.",
+  step2Title: "Fixed proposal",
+  step2Text:
+    "Scope, timeline, and price agreed before we start. No surprises along the way.",
+  step3Title: "Delivery",
+  step3Text:
+    "Websites live in 7 days. Custom systems in 2 to 3 months, depending on complexity.",
+
+  pricingTag: "Investment",
+  pricingTitle: "Clear pricing before the first conversation.",
+  pricingDesc:
+    "Reference prices. The final quote depends on scope — but you already know where you stand.",
+  pLandingName: "Landing page",
+  pLandingDesc: "A single page focused on selling one offer or capturing leads.",
+  pProName: "Professional website",
+  pProDesc:
+    "For businesses that need to be found and build trust from the very first visit.",
+  pClinicName: "Clinic website",
+  pClinicDesc:
+    "Specialties, team, and a direct path to patient booking.",
+  pInstName: "Corporate website",
+  pInstDesc:
+    "For companies that need to look as big as they are and close larger contracts.",
+  pFeatured: "Best for companies",
+  pDelivery: "Delivered in 7 days",
+  pCTA: "I want this",
+  pIncludes:
+    "All include: custom design · mobile version · direct WhatsApp button · delivered in 7 days",
+  pSystemName: "Custom systems",
+  pSystemPrice: "Quoted per project",
+  pSystemDesc:
+    "From idea to product — like Tô de Trança, which started as a bespoke solution and now serves 251+ clients. 2 to 3 months, depending on complexity.",
+  pSystemCTA: "Talk about my system",
 
   contactTag: "Next project",
   contactTitle: "Ready to level up your business?",
@@ -157,6 +296,7 @@ const en = {
   footerCopy: "© 2026 Bruno Luz. Built with precision.",
   footerInsta: "Instagram",
   footerLinkedin: "LinkedIn",
+  footerX: "X",
   footerWhats: "WhatsApp",
   footerGit: "GitHub",
 

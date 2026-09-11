@@ -4,6 +4,7 @@ import { PremiumCursor } from "./components/PremiumCursor";
 import LanguageSwipeOverlay from "./components/LanguageSwipe.jsx";
 import { motion, useReducedMotion } from "framer-motion";
 import { navigateToHash } from "./hashRoute.js";
+import { whatsappUrl } from "./whatsapp.js";
 
 function BrazilFlag({ className = "h-4 w-[22px]" }) {
   return (
@@ -124,6 +125,68 @@ const serviceKeys = [
     icon: <path d="m4 16 5-5 4 4 7-7M15 8h5v5" />,
   },
 ];
+
+const pricingTiers = [
+  { nameKey: "pLandingName", descKey: "pLandingDesc", price: "R$ 500–700" },
+  { nameKey: "pProName", descKey: "pProDesc", price: "R$ 700–1.200" },
+  { nameKey: "pClinicName", descKey: "pClinicDesc", price: "R$ 1.200–2.000" },
+  { nameKey: "pInstName", descKey: "pInstDesc", price: "R$ 2.000–3.500+", featured: true },
+];
+
+const recommendationsUrl =
+  "https://www.linkedin.com/in/bruno-luz-comunicacao-desenvolvimento-tecnologia/details/recommendations/";
+
+const testimonials = [
+  {
+    name: "Geisicler Rodrigues",
+    initials: "GR",
+    quoteKey: "t1Quote",
+    bodyKey: "t1Body",
+    roleKey: "t1Role",
+    contextKey: "t1Context",
+  },
+  {
+    name: "Marcelo Pedroni da Silva",
+    initials: "MP",
+    quoteKey: "t2Quote",
+    bodyKey: "t2Body",
+    roleKey: "t2Role",
+    contextKey: "t2Context",
+  },
+];
+
+const processSteps = [
+  { titleKey: "step1Title", textKey: "step1Text" },
+  { titleKey: "step2Title", textKey: "step2Text" },
+  { titleKey: "step3Title", textKey: "step3Text" },
+];
+
+const socialLinks = [
+  { labelKey: "footerInsta", href: "https://www.instagram.com/brunomarcosluz/" },
+  {
+    labelKey: "footerLinkedin",
+    href: "https://www.linkedin.com/in/bruno-luz-comunicacao-desenvolvimento-tecnologia/",
+  },
+  { labelKey: "footerX", href: "https://x.com/brunomarcosluz" },
+  { labelKey: "footerGit", href: "https://github.com/brunomarcosluz" },
+];
+
+function WhatsAppIcon({ className = "size-4" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+    </svg>
+  );
+}
 
 function ArrowIcon({ className = "size-4" }) {
   return (
@@ -325,8 +388,21 @@ function AppContent() {
   const { t, toggleLanguage, lang, swiping } = useI18n();
   const prefersReducedMotion = useReducedMotion();
 
-  const whatsappBudgetUrl =
-    "https://wa.me/5519996234059?text=Ol%C3%A1%2C%20vim%20pelo%20site%20gostaria%20de%20solicitar%20um%20or%C3%A7amento";
+  const heroCtaRef = React.useRef(null);
+  const [showStickyCta, setShowStickyCta] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!heroCtaRef.current || !("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowStickyCta(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    observer.observe(heroCtaRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const whatsappBudgetUrl = whatsappUrl(t("waDefault"));
+  const ctaPrimaryClass =
+    "inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-whats px-7 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink transition-all duration-300 ease-out hover:bg-whats-deep hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40";
 
   const heroStagger = {
     visible: {
@@ -361,6 +437,7 @@ function AppContent() {
             {[
               { label: t("navCases"), href: "#page/cases" },
               { label: t("navServices"), href: "#servicos" },
+              { label: t("navPricing"), href: "#precos" },
               { label: t("navAbout"), href: "#sobre" },
             ].map(({ label, href }) => (
               <a
@@ -383,11 +460,12 @@ function AppContent() {
             <LangToggle lang={lang} toggleLanguage={toggleLanguage} />
           </div>
           <a
-            className="hidden min-h-11 items-center rounded-full bg-ink px-6 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/30 md:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-full bg-whats px-6 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-whats-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40 md:inline-flex"
             href={whatsappBudgetUrl}
             rel="noreferrer"
             target="_blank"
           >
+            <WhatsAppIcon />
             {t("navQuote")}
           </a>
         </nav>
@@ -420,25 +498,48 @@ function AppContent() {
             >
               <a
                 data-cursor="primary"
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-ink px-7 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white transition-all duration-300 ease-out hover:bg-blue hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/35"
-                href="#contato"
+                className={ctaPrimaryClass}
+                href={whatsappBudgetUrl}
+                ref={heroCtaRef}
+                rel="noreferrer"
+                target="_blank"
               >
+                <WhatsAppIcon />
                 {t("heroCTA")}
-                <ArrowIcon />
               </a>
               <a
                 className="inline-flex min-h-12 items-center justify-center rounded-full border border-line px-7 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink transition-all duration-300 ease-out hover:border-ink hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/25"
-                href="#cases"
+                href="#precos"
               >
-                {t("heroCases")}
+                {t("heroSecondary")}
               </a>
             </motion.div>
             <motion.p
-              className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft"
+              className="mt-4 flex items-center gap-2 text-sm text-ink-soft"
               variants={heroFadeUp}
             >
+              <span className="size-2 rounded-full bg-whats" />
               {t("heroCTANote")}
             </motion.p>
+            <motion.div
+              className="mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-line/60 pt-6"
+              variants={heroFadeUp}
+            >
+              {[
+                ["statClients", "statClientsLabel"],
+                ["statYears", "statYearsLabel"],
+                ["statDays", "statDaysLabel"],
+              ].map(([valueKey, labelKey]) => (
+                <div key={valueKey}>
+                  <p className="font-display text-2xl font-bold tracking-[-0.04em] text-ink md:text-3xl">
+                    {t(valueKey)}
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-ink-soft md:text-sm">
+                    {t(labelKey)}
+                  </p>
+                </div>
+              ))}
+            </motion.div>
           </motion.div>
 
           <motion.div
@@ -475,26 +576,30 @@ function AppContent() {
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: 0.7 }}
             >
               <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-soft">
-                Especialidade
+                {t("heroBadgeTag")}
               </p>
               <p className="mt-2 font-display text-2xl font-bold tracking-[-0.04em]">
-                Design & Engenharia
+                {t("heroBadgeTitle")}
               </p>
             </motion.div>
           </motion.div>
         </section>
 
-        <section className="border-y border-line/35 bg-paper-soft py-7">
-          <div className="mx-auto flex max-w-frame flex-col items-center justify-between gap-4 px-6 text-center md:flex-row md:px-16">
-            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-soft">
-              {t("marqueeLabel")}
+        <section className="border-y border-line/35 bg-paper-soft py-8">
+          <div className="mx-auto flex max-w-frame flex-col items-center gap-5 px-6 text-center md:flex-row md:gap-10 md:px-16 md:text-left">
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.28em] text-ink-soft">
+              {t("clientsLabel")}
             </span>
-            <strong className="font-display text-xl tracking-[-0.04em] md:text-2xl">
-              +6 de anos de experiência
-            </strong>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.28em] text-ink-soft md:block">
-              {t("marqueeTag")}
-            </span>
+            <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:justify-start">
+              {caseData.map((item) => (
+                <li
+                  className="font-display text-lg font-bold tracking-[-0.04em] text-ink/80 md:text-xl"
+                  key={item.name}
+                >
+                  {item.name}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -578,6 +683,179 @@ function AppContent() {
           </div>
         </section>
 
+        <section className="border-y border-line/30 bg-paper-soft py-24 md:py-32" id="depoimentos">
+          <div className="mx-auto max-w-frame px-6 md:px-16">
+            <div className="mb-14">
+              <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.28em] text-ink-soft">
+                {t("testiTag")}
+              </p>
+              <h2 className="font-display text-4xl font-bold tracking-[-0.055em] md:text-5xl">
+                {t("testiTitle")}
+              </h2>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2">
+              {testimonials.map((item) => (
+                <figure
+                  className="flex flex-col rounded-2xl border border-line/35 bg-white p-8 md:p-10"
+                  key={item.name}
+                >
+                  <blockquote className="flex-1">
+                    <p className="font-display text-xl font-bold leading-snug tracking-[-0.03em] text-ink md:text-2xl">
+                      “{t(item.quoteKey)}”
+                    </p>
+                    <p className="mt-5 leading-7 text-ink-soft">{t(item.bodyKey)}</p>
+                  </blockquote>
+                  <figcaption className="mt-8 flex items-center gap-4 border-t border-line/40 pt-6">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm font-bold text-white"
+                    >
+                      {item.initials}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold text-ink">{item.name}</p>
+                      <p className="text-sm leading-5 text-ink-soft">{t(item.roleKey)}</p>
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">
+                        {t(item.contextKey)}
+                      </p>
+                    </div>
+                  </figcaption>
+                  <a
+                    className="mt-5 inline-flex items-center gap-2 self-start font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue transition hover:text-blue-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/25"
+                    href={recommendationsUrl}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {t("testiVerify")}
+                    <ArrowIcon className="size-3" />
+                  </a>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-frame px-6 py-24 md:px-16 md:py-32" id="processo">
+          <div className="mb-14">
+            <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.28em] text-ink-soft">
+              {t("processTag")}
+            </p>
+            <h2 className="font-display text-4xl font-bold tracking-[-0.055em] md:text-5xl">
+              {t("processTitle")}
+            </h2>
+          </div>
+          <ol className="grid gap-6 md:grid-cols-3">
+            {processSteps.map((step, index) => (
+              <li className="border-t border-ink pt-6" key={step.titleKey}>
+                <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-ink-soft">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 font-display text-2xl font-bold tracking-[-0.04em]">
+                  {t(step.titleKey)}
+                </h3>
+                <p className="mt-3 leading-7 text-ink-soft">{t(step.textKey)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="border-y border-line/30 bg-paper-soft py-24 md:py-32" id="precos">
+          <div className="mx-auto max-w-frame px-6 md:px-16">
+            <div className="mb-14 grid gap-8 md:grid-cols-12">
+              <div className="md:col-span-7">
+                <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.28em] text-ink-soft">
+                  {t("pricingTag")}
+                </p>
+                <h2 className="font-display text-4xl font-bold tracking-[-0.055em] md:text-5xl">
+                  {t("pricingTitle")}
+                </h2>
+              </div>
+              <p className="max-w-xl text-lg leading-8 text-ink-soft md:col-span-5 md:pt-10">
+                {t("pricingDesc")}
+              </p>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {pricingTiers.map((tier) => (
+                <article
+                  className={`relative flex flex-col rounded-2xl p-7 ${
+                    tier.featured
+                      ? "bg-ink text-white shadow-ambient ring-2 ring-whats"
+                      : "border border-line/40 bg-white"
+                  }`}
+                  key={tier.nameKey}
+                >
+                  {tier.featured && (
+                    <span className="absolute -top-3 left-7 rounded-full bg-whats px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink">
+                      {t("pFeatured")}
+                    </span>
+                  )}
+                  <h3 className="font-display text-xl font-bold tracking-[-0.03em]">
+                    {t(tier.nameKey)}
+                  </h3>
+                  <p className="mt-4 font-display text-3xl font-bold tracking-[-0.05em]">
+                    {tier.price}
+                  </p>
+                  <p
+                    className={`mt-4 flex-1 text-sm leading-6 ${
+                      tier.featured ? "text-white/75" : "text-ink-soft"
+                    }`}
+                  >
+                    {t(tier.descKey)}
+                  </p>
+                  <p
+                    className={`mt-6 font-mono text-[10px] uppercase tracking-[0.18em] ${
+                      tier.featured ? "text-white/70" : "text-ink-soft"
+                    }`}
+                  >
+                    {t("pDelivery")}
+                  </p>
+                  <a
+                    className={`mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] transition focus-visible:outline-none focus-visible:ring-4 ${
+                      tier.featured
+                        ? "bg-whats text-ink hover:bg-whats-deep focus-visible:ring-whats/40"
+                        : "border border-ink text-ink hover:bg-ink hover:text-white focus-visible:ring-blue/25"
+                    }`}
+                    href={whatsappUrl(t("waTier", t(tier.nameKey)))}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    <WhatsAppIcon className="size-3.5" />
+                    {t("pCTA")}
+                  </a>
+                </article>
+              ))}
+            </div>
+
+            <p className="mt-6 text-center text-sm text-ink-soft">{t("pIncludes")}</p>
+
+            <article className="mt-10 grid gap-6 rounded-2xl border border-line/40 bg-white p-8 md:grid-cols-12 md:items-center md:p-10">
+              <div className="md:col-span-8">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <h3 className="font-display text-2xl font-bold tracking-[-0.04em] md:text-3xl">
+                    {t("pSystemName")}
+                  </h3>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">
+                    {t("pSystemPrice")}
+                  </span>
+                </div>
+                <p className="mt-3 max-w-2xl leading-7 text-ink-soft">{t("pSystemDesc")}</p>
+              </div>
+              <div className="md:col-span-4 md:text-right">
+                <a
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-7 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/30"
+                  href={whatsappUrl(t("waSystem"))}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <WhatsAppIcon />
+                  {t("pSystemCTA")}
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section className="px-6 py-24 text-center md:px-16 md:py-36" id="contato">
           <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.28em] text-ink-soft">
             {t("contactTag")}
@@ -590,41 +868,54 @@ function AppContent() {
           </p>
           <a
             data-cursor="primary"
-            className="mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-ink px-8 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/35"
+            className={`mt-10 ${ctaPrimaryClass}`}
             href={whatsappBudgetUrl}
             rel="noreferrer"
             target="_blank"
           >
+            <WhatsAppIcon />
             {t("contactCTA")}
-            <ArrowIcon />
           </a>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">
-            {t("contactCTANote")}
-          </p>
+          <p className="mt-4 text-sm text-ink-soft">{t("contactCTANote")}</p>
         </section>
       </main>
 
-      <footer className="border-t border-line/35 py-12">
+      <footer className="border-t border-line/35 pb-28 pt-12 md:py-12">
         <div className="mx-auto flex max-w-frame flex-col gap-8 px-6 md:flex-row md:items-center md:justify-between md:px-16">
           <strong className="font-display text-2xl tracking-[-0.05em]">Bruno Luz</strong>
           <div className="flex flex-wrap gap-5">
-            {[t("footerInsta"), t("footerLinkedin"), t("footerWhats"), t("footerGit")].map((item) => (
-              <a
-                className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft transition hover:text-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/25"
-                href={item === t("footerWhats") ? whatsappBudgetUrl : "#"}
-                key={item}
-                rel="noreferrer"
-                target={item === t("footerWhats") ? "_blank" : undefined}
-              >
-                {item}
-              </a>
-            ))}
+            {[...socialLinks, { labelKey: "footerWhats", href: whatsappBudgetUrl }].map(
+              ({ labelKey, href }) => (
+                <a
+                  className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-soft transition hover:text-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/25"
+                  href={href}
+                  key={labelKey}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {t(labelKey)}
+                </a>
+              ),
+            )}
           </div>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-soft">
             {t("footerCopy")}
           </p>
         </div>
       </footer>
+      <a
+        aria-hidden={!showStickyCta}
+        className={`fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex min-h-14 items-center justify-center gap-3 rounded-full bg-whats font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink shadow-[0_18px_40px_-16px_rgba(26,28,29,0.55)] transition duration-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40 md:hidden ${
+          showStickyCta ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"
+        }`}
+        href={whatsappBudgetUrl}
+        rel="noreferrer"
+        tabIndex={showStickyCta ? undefined : -1}
+        target="_blank"
+      >
+        <WhatsAppIcon />
+        {t("navQuote")}
+      </a>
       <LanguageSwipeOverlay direction={swiping} />
     </div>
   );
@@ -638,5 +929,14 @@ function App() {
   );
 }
 
-export { AppContent, caseData, AllCaseRow, ArrowIcon, LangToggle, BrazilFlag, USFlag };
+export {
+  AppContent,
+  caseData,
+  AllCaseRow,
+  ArrowIcon,
+  WhatsAppIcon,
+  LangToggle,
+  BrazilFlag,
+  USFlag,
+};
 export default App;

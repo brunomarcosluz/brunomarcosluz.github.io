@@ -2,12 +2,14 @@ import React from "react";
 import { useI18n } from "../i18n.jsx";
 import { PremiumCursor } from "../components/PremiumCursor";
 import { motion, useReducedMotion } from "framer-motion";
-import { caseData, AllCaseRow, ArrowIcon, LangToggle, BrazilFlag, USFlag } from "../App";
+import { caseData, AllCaseRow, LangToggle, WhatsAppIcon } from "../App";
 import { navigateToHash } from "../hashRoute.js";
+import { whatsappUrl } from "../whatsapp.js";
 
 function CasesPage() {
   const { t, toggleLanguage, lang, swiping } = useI18n();
   const prefersReducedMotion = useReducedMotion();
+  const whatsappBudgetUrl = whatsappUrl(t("waDefault"));
 
   const heroStagger = {
     visible: {
@@ -46,6 +48,15 @@ function CasesPage() {
           </a>
           <div className="flex items-center gap-3">
             <LangToggle lang={lang} toggleLanguage={toggleLanguage} />
+            <a
+              className="hidden min-h-11 items-center gap-2 rounded-full bg-whats px-6 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-whats-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40 md:inline-flex"
+              href={whatsappBudgetUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon />
+              {t("navQuote")}
+            </a>
           </div>
         </nav>
       </header>
@@ -98,26 +109,35 @@ function CasesPage() {
           <h2 className="font-display text-4xl font-bold tracking-[-0.055em] md:text-5xl">
             {t("contactTitle")}
           </h2>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-ink-soft md:text-lg">
+            {t("contactProof")}
+          </p>
           <a
             data-cursor="primary"
-            className="mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-ink px-8 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-blue focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue/35"
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToHash("");
-              setTimeout(() => {
-                navigateToHash("#contato");
-              }, 50);
-            }}
+            className="mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-whats px-8 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-whats-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40"
+            href={whatsappBudgetUrl}
+            rel="noreferrer"
+            target="_blank"
           >
+            <WhatsAppIcon />
             {t("contactCTA")}
-            <ArrowIcon />
           </a>
+          <p className="mt-4 text-sm text-ink-soft">{t("contactCTANote")}</p>
         </section>
       </main>
 
+      <a
+        className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex min-h-14 items-center justify-center gap-3 rounded-full bg-whats font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink shadow-[0_18px_40px_-16px_rgba(26,28,29,0.55)] transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-whats/40 md:hidden"
+        href={whatsappBudgetUrl}
+        rel="noreferrer"
+        target="_blank"
+      >
+        <WhatsAppIcon />
+        {t("navQuote")}
+      </a>
+
       {/* Footer */}
-      <footer className="border-t border-line/35 py-12">
+      <footer className="border-t border-line/35 pb-28 pt-12 md:py-12">
         <div className="mx-auto flex max-w-frame flex-col gap-8 px-6 md:flex-row md:items-center md:justify-between md:px-16">
           <strong className="font-display text-2xl tracking-[-0.05em]">Bruno Luz</strong>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-soft">
