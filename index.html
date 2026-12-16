@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bruno Marcos Luz · Links</title>
-  <meta name="description" content="Builder, fundador da Ambitie Technology e criador de conteúdo sobre carreira e tecnologia. Todos os meus links e produtos em um só lugar." />
+  <meta name="description" content="Criador de conteúdo. Todas as minhas redes e produtos em um só lugar." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:title" content="Bruno Marcos Luz · Links" />
-  <meta property="og:description" content="Construindo com propósito. Redes, projetos e produtos." />
+  <meta property="og:description" content="Criador de conteúdo. Minhas redes e produtos." />
   <meta property="og:image" content="https://brunomarcosluz.github.io/bruno-perfil.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://brunomarcosluz.github.io/" />
@@ -157,9 +157,9 @@
         <rect x="0" y="7" width="20" height="4" rx="1" fill="#08fc28" />
       </svg>
       <img class="avatar" src="bruno-perfil.webp" alt="Foto de Bruno Marcos Luz" width="96" height="96" />
-      <p class="prompt">~/bruno $ build --com-proposito<span class="caret"></span></p>
+      <p class="prompt">@brunomarcosluz<span class="caret"></span></p>
       <h1>Bruno <span>Marcos Luz</span></h1>
-      <p class="role">Fundador da Ambitie Technology · Criador de conteúdo · Palestrante</p>
+      <p class="role">Criador de conteúdo · Me acompanha nas redes</p>
     </header>
 
     <section id="produtos-section" aria-labelledby="produtos-label">
@@ -168,7 +168,7 @@
     </section>
 
     <section aria-labelledby="links-label">
-      <h2 class="label" id="links-label">links</h2>
+      <h2 class="label" id="links-label">me segue</h2>
       <ul class="links" id="links"></ul>
     </section>
 
@@ -199,7 +199,7 @@
       // },
       {
         nome: "Em breve",
-        descricao: "Produtos digitais sobre carreira e tecnologia. Fica de olho.",
+        descricao: "Produtos digitais chegando. Me segue pra não perder.",
         preco: "",
         url: ""
       }
@@ -207,23 +207,17 @@
 
     // Botões grandes. destaque: true = borda verde.
     const LINKS = [
-      { titulo: "Ambitie Technology", sub: "Apps e produtos para tirar ideias do papel", url: "https://ambitie-tech.vercel.app/", icone: "rocket", destaque: true },
-      { titulo: "YouTube", sub: "Carreira e tecnologia em vídeo", url: "https://www.youtube.com/channel/UCMqHKG1_So1rEtcMTMJLqjA", icone: "youtube" },
+      { titulo: "YouTube", sub: "Vídeos completos", url: "https://www.youtube.com/channel/UCMqHKG1_So1rEtcMTMJLqjA", icone: "youtube", destaque: true },
       { titulo: "TikTok", sub: "@brunomarcosluz", url: "https://www.tiktok.com/@brunomarcosluz", icone: "tiktok" },
-      { titulo: "LinkedIn", sub: "Carreira e conexões profissionais", url: "https://www.linkedin.com/in/bruno-luz-comunicacao-desenvolvimento-tecnologia/", icone: "linkedin" },
-      { titulo: "Palestras e parcerias", sub: "brunomarcosluz@gmail.com", url: "mailto:brunomarcosluz@gmail.com", icone: "mail" }
+      { titulo: "X / Twitter", sub: "@brunomarcosluz", url: "https://twitter.com/brunomarcosluz", icone: "x" },
+      { titulo: "Facebook", sub: "Bruno Luz", url: "https://www.facebook.com/bruno.luz.9828", icone: "facebook" },
+      { titulo: "LinkedIn", sub: "Bruno Luz", url: "https://www.linkedin.com/in/bruno-luz-comunicacao-desenvolvimento-tecnologia/", icone: "linkedin" },
+      // { titulo: "Instagram", sub: "@SEU_USUARIO", url: "https://instagram.com/SEU_USUARIO", icone: "instagram" },
+      { titulo: "Parcerias e publis", sub: "brunomarcosluz@gmail.com", url: "mailto:brunomarcosluz@gmail.com", icone: "mail" }
     ];
 
-    // Ícones pequenos no rodapé.
-    const SOCIAIS = [
-      { nome: "YouTube", url: "https://www.youtube.com/channel/UCMqHKG1_So1rEtcMTMJLqjA", icone: "youtube" },
-      { nome: "TikTok", url: "https://www.tiktok.com/@brunomarcosluz", icone: "tiktok" },
-      { nome: "X / Twitter", url: "https://twitter.com/brunomarcosluz", icone: "x" },
-      { nome: "LinkedIn", url: "https://www.linkedin.com/in/bruno-luz-comunicacao-desenvolvimento-tecnologia/", icone: "linkedin" },
-      { nome: "Facebook", url: "https://www.facebook.com/bruno.luz.9828", icone: "facebook" }
-      // { nome: "Instagram", url: "https://instagram.com/SEU_USUARIO", icone: "instagram" },
-      // { nome: "WhatsApp", url: "https://wa.me/55DDDNUMERO", icone: "whatsapp" },
-    ];
+    // Ícones pequenos acima do rodapé. Vazio = linha some.
+    const SOCIAIS = [];
 
     /* ===================================================================== */
 
@@ -256,7 +250,7 @@
         const href = p.url ? ` href="${esc(p.url)}"${externo(p.url)}` : "";
         const thumb = p.imagem
           ? `<img src="${esc(p.imagem)}" alt="" loading="lazy" />`
-          : `<span class="ph">&gt;_</span>`;
+          : `<span class="ph">✦</span>`;
         const preco = p.preco
           ? `<span class="price">${p.precoAntigo ? `<s>${esc(p.precoAntigo)}</s>` : ""}${esc(p.preco)}</span>`
           : "";
@@ -277,7 +271,8 @@
       </a></li>`).join("");
 
     // Sociais
-    document.getElementById("socials").innerHTML = SOCIAIS.map(s => `
+    if (!SOCIAIS.length) document.getElementById("socials").remove();
+    else document.getElementById("socials").innerHTML = SOCIAIS.map(s => `
       <li><a href="${esc(s.url)}"${externo(s.url)} aria-label="${esc(s.nome)}" title="${esc(s.nome)}">${svg(s.icone)}</a></li>`).join("");
 
     document.getElementById("ano").textContent = new Date().getFullYear();
