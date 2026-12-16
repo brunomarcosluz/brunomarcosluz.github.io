@@ -76,6 +76,16 @@
     }
     .tagline em { font-style: normal; color: var(--blue); }
     .topics { display: flex; justify-content: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; list-style: none; }
+    .topics li.ia { padding: 0; border: 0; background: none; }
+    .topics li.ia a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: none;
+      padding: 4px 12px 4px 5px; border: 1px solid rgba(30,64,175,.35); border-radius: 999px;
+      background: rgba(30,64,175,.06); transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .topics li.ia a:hover { background: rgba(30,64,175,.12); border-color: var(--blue); transform: translateY(-1px); }
+    .topics li.ia svg { width: 20px; height: 20px; border-radius: 6px; display: block; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .topics li {
       font-size: 13px; font-weight: 600; color: var(--muted);
       padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
@@ -179,6 +189,8 @@
       <p class="tagline">Crescer na carreira <em>sem perder o propósito.</em></p>
       <ul class="topics" aria-label="Assuntos">
         <li>Carreira</li><li>Tecnologia</li><li>Fé</li>
+        <li class="ia"><a href="https://www.ambitie.com.br/" target="_blank" rel="noopener" title="IA com a Ambitie">
+          <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#1E40AF"/><path fill="#fff" d="M87.1 364.3 163.9 151.3H217.9L294.7 364.3H247.3L231.7 319H149.8L134.2 364.3ZM162.7 281.5H219.1L190.9 199.3ZM306.4 364.3V203.5H351.4V364.3ZM305.5 183.7V147.7H352V183.7Z"/><path fill="#F5A623" d="M376 364.3V318.4H424.9V364.3Z"/></svg>IA<span class="sr">, site da Ambitie</span></a></li>
       </ul>
     </header>
 
