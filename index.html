@@ -2,279 +2,301 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bruno Marcos Luz · Links</title>
-  <meta name="description" content="Criador de conteúdo. Todas as minhas redes e produtos em um só lugar." />
-  <meta name="theme-color" content="#000000" />
-  <meta property="og:title" content="Bruno Marcos Luz · Links" />
-  <meta property="og:description" content="Criador de conteúdo. Minhas redes e produtos." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bruno Marcos Luz · Carreira, tecnologia e propósito</title>
+  <meta name="description" content="Conteúdo sobre carreira, tecnologia e fé, direto e sem enrolação. Escolhe onde me acompanhar." />
+  <meta name="theme-color" content="#0c0b0a" />
+  <meta property="og:title" content="Bruno Marcos Luz" />
+  <meta property="og:description" content="Carreira, tecnologia e fé, direto e sem enrolação. Escolhe onde me acompanhar." />
   <meta property="og:image" content="https://brunomarcosluz.github.io/bruno-perfil.jpg" />
-  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://brunomarcosluz.github.io/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Crect x='14' y='5' width='4' height='22' rx='1' fill='%2308fc28'/%3E%3Crect x='8' y='11' width='16' height='4' rx='1' fill='%2308fc28'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="profile" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0b0a'/%3E%3Crect x='14' y='5' width='4' height='22' rx='1.5' fill='%23f5b841'/%3E%3Crect x='8' y='11' width='16' height='4' rx='1.5' fill='%23f5b841'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #000;
-      --surface: #0b0b0b;
-      --surface-hover: #121212;
-      --line: #1c1c1c;
-      --line-strong: #2a2a2a;
-      --text: #f2f2f2;
-      --muted: #8a8a8a;
-      --dim: #5a5a5a;
-      --accent: #08fc28;
-      --mono: "JetBrains Mono", "Fira Code", ui-monospace, Consolas, monospace;
-      --sans: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+      /* Paleta "Luz": preto quente + dourado. */
+      --bg: #0c0b0a;
+      --surface: #161412;
+      --surface-2: #1d1a17;
+      --border: #2b2723;
+      --text: #f7f3ec;
+      --muted: #a8a096;
+      --gold: #f5b841;
+      --gold-soft: #ffd77a;
+      --on-gold: #1a1206;
+      --radius: 16px;
+      --font: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       min-height: 100dvh;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 40px 40px;
-      background-position: center top;
+      background: var(--bg);
       color: var(--text);
-      font-family: var(--sans);
+      font-family: var(--font);
       line-height: 1.5;
-      display: flex;
-      justify-content: center;
-      padding: 48px 20px 40px;
+      -webkit-font-smoothing: antialiased;
+      display: flex; justify-content: center;
+      padding: 56px 20px calc(40px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
     }
+    /* Halo de luz atrás da foto */
     body::before {
-      content: "";
-      position: fixed; inset: 0;
-      background: radial-gradient(ellipse 70% 50% at 50% 0%, transparent 0%, var(--bg) 75%);
-      pointer-events: none;
-      z-index: 0;
+      content: ""; position: fixed; top: -220px; left: 50%;
+      width: 720px; height: 620px; transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(245,184,65,.22), rgba(245,184,65,.06) 55%, transparent);
+      pointer-events: none; z-index: 0;
     }
-    main { position: relative; z-index: 1; width: 100%; max-width: 520px; }
+    main { position: relative; z-index: 1; width: 100%; max-width: 480px; }
 
-    /* ---------- header ---------- */
-    header { text-align: center; margin-bottom: 36px; }
-    .cross { display: block; margin: 0 auto 20px; }
+    /* ---------- hero ---------- */
+    header { text-align: center; }
+    .avatar-wrap { position: relative; width: 120px; height: 120px; margin: 0 auto 22px; }
+    .avatar-wrap::before {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%;
+      background: conic-gradient(from 200deg, var(--gold), var(--gold-soft), #b8801c, var(--gold));
+    }
     .avatar {
-      width: 96px; height: 96px; border-radius: 50%;
-      border: 2px solid var(--accent);
-      padding: 3px; background: var(--bg);
-      object-fit: cover; display: block; margin: 0 auto 16px;
+      position: relative; width: 120px; height: 120px; border-radius: 50%;
+      object-fit: cover; display: block; border: 4px solid var(--bg); background: var(--surface);
     }
-    .prompt { font-family: var(--mono); font-size: 13px; color: var(--dim); margin-bottom: 8px; }
-    .prompt .caret { display: inline-block; width: 7px; height: 14px; background: var(--accent); vertical-align: -2px; margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; }
-    h1 span { color: var(--accent); }
-    .role { color: var(--muted); font-size: 14px; margin-top: 6px; }
-
-    /* ---------- section ---------- */
-    section { margin-bottom: 32px; }
-    .label {
-      font-family: var(--mono); font-size: 12px; color: var(--dim);
-      text-transform: lowercase; margin-bottom: 12px;
-      display: flex; align-items: center; gap: 10px;
+    .cross {
+      position: absolute; right: 2px; bottom: 4px; width: 32px; height: 32px; border-radius: 50%;
+      background: var(--bg); display: grid; place-items: center; border: 2px solid var(--gold);
     }
-    .label::before { content: "//"; color: var(--accent); }
-    .label::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .tagline {
+      font-size: 18px; font-weight: 600; color: var(--text); margin: 12px auto 0; max-width: 360px;
+      line-height: 1.4; text-wrap: balance;
+    }
+    .tagline em { font-style: normal; color: var(--gold); }
+    .topics { display: flex; justify-content: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; list-style: none; }
+    .topics li {
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: rgba(22,20,18,.7);
+    }
 
-    /* ---------- link buttons ---------- */
+    /* ---------- CTA principal ---------- */
+    .primary {
+      margin-top: 32px; display: flex; align-items: center; gap: 14px;
+      min-height: 68px; padding: 14px 18px;
+      background: var(--gold); color: var(--on-gold);
+      border-radius: var(--radius); text-decoration: none;
+      box-shadow: 0 10px 40px -12px rgba(245,184,65,.55);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .primary:hover { transform: translateY(-2px); background: var(--gold-soft); box-shadow: 0 16px 50px -12px rgba(245,184,65,.7); }
+    .primary:active { transform: translateY(0); }
+    .primary .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--on-gold); color: var(--gold); display: grid; place-items: center; flex-shrink: 0; }
+    .primary .ico svg { width: 22px; height: 22px; fill: currentColor; }
+    .primary .txt { flex: 1; text-align: left; }
+    .primary .t { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .primary .s { display: block; font-size: 13px; font-weight: 600; opacity: .75; }
+    .primary .go { font-size: 20px; font-weight: 800; transition: transform .18s ease; }
+    .primary:hover .go { transform: translateX(4px); }
+
+    /* ---------- seções ---------- */
+    section { margin-top: 36px; }
+    .label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; padding-left: 4px; }
+
     .links { display: grid; gap: 10px; list-style: none; }
     .btn {
-      display: flex; align-items: center; gap: 14px;
-      padding: 14px 16px;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 12px;
+      display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px 12px 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       color: var(--text); text-decoration: none;
-      transition: border-color .15s, background .15s, transform .15s;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
     }
-    .btn:hover { border-color: var(--accent); background: var(--surface-hover); transform: translateY(-1px); }
-    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .btn svg.icon { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; }
+    .btn:hover { border-color: rgba(245,184,65,.6); background: var(--surface-2); transform: translateY(-1px); }
+    .btn .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; flex-shrink: 0; transition: background .18s ease, color .18s ease; }
+    .btn:hover .ico { background: var(--gold); color: var(--on-gold); }
+    .btn .ico svg { width: 20px; height: 20px; fill: currentColor; }
     .btn .txt { flex: 1; min-width: 0; }
-    .btn .title { font-weight: 600; font-size: 15px; display: block; }
-    .btn .sub { font-size: 12.5px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .btn .arrow { color: var(--dim); font-family: var(--mono); transition: color .15s, transform .15s; }
-    .btn:hover .arrow { color: var(--accent); transform: translateX(3px); }
+    .btn .t { display: block; font-weight: 700; font-size: 15.5px; }
+    .btn .s { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn .go { color: var(--muted); font-weight: 700; transition: color .18s ease, transform .18s ease; }
+    .btn:hover .go { color: var(--gold); transform: translateX(3px); }
 
-    .btn.featured { border-color: var(--accent); background: linear-gradient(180deg, rgba(8,252,40,.08), rgba(8,252,40,.02)); }
-    .btn.featured svg.icon { color: var(--accent); }
-
-    /* ---------- products ---------- */
+    /* ---------- produtos ---------- */
     .products { display: grid; gap: 12px; }
     .product {
-      display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center;
-      padding: 12px; background: var(--surface);
-      border: 1px solid var(--line-strong); border-radius: 14px;
-      color: var(--text); text-decoration: none;
-      transition: border-color .15s, transform .15s;
+      display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center;
+      padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text); text-decoration: none; transition: border-color .18s ease, transform .18s ease;
     }
-    a.product:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .product img, .product .ph {
-      width: 72px; height: 72px; border-radius: 10px; object-fit: cover;
-      background: #111; border: 1px solid var(--line);
-      display: grid; place-items: center; color: var(--accent); font-family: var(--mono); font-size: 20px;
-    }
-    .product .name { font-weight: 700; font-size: 15px; }
-    .product .desc { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
+    a.product:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .product img, .product .ph { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; background: var(--surface-2); }
+    .product .ph { display: grid; place-items: center; color: var(--gold); }
+    .product .ph svg { width: 28px; height: 28px; fill: currentColor; }
+    .product .name { font-weight: 800; font-size: 15.5px; }
+    .product .desc { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
     .product .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .price { font-family: var(--mono); font-size: 14px; color: var(--accent); font-weight: 700; }
-    .price s { color: var(--dim); font-weight: 400; margin-right: 6px; }
-    .cta {
-      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
-      background: var(--accent); color: #000; padding: 5px 10px; border-radius: 6px;
-    }
-    .product.soon { opacity: .7; }
-    .product.soon .cta { background: transparent; color: var(--muted); border: 1px dashed var(--line-strong); }
+    .price { font-size: 15px; font-weight: 800; color: var(--gold); }
+    .price s { color: var(--muted); font-weight: 500; font-size: 13px; margin-right: 6px; }
+    .cta { font-size: 13px; font-weight: 800; background: var(--gold); color: var(--on-gold); padding: 7px 12px; border-radius: 8px; }
+    .product.soon { border-style: dashed; }
+    .product.soon .cta { background: transparent; color: var(--gold); padding: 0; }
 
-    /* ---------- social icon row ---------- */
-    .socials { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; list-style: none; }
-    .socials a {
-      width: 44px; height: 44px; display: grid; place-items: center;
-      border: 1px solid var(--line-strong); border-radius: 10px;
-      background: var(--surface); color: var(--muted);
-      transition: color .15s, border-color .15s;
-    }
-    .socials a:hover { color: var(--accent); border-color: var(--accent); }
-    .socials svg { width: 20px; height: 20px; fill: currentColor; }
+    /* ---------- rodapé ---------- */
+    footer { margin-top: 44px; text-align: center; }
+    .contact { font-size: 14px; color: var(--muted); }
+    .contact a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(245,184,65,.5); text-underline-offset: 3px; }
+    .contact a:hover { color: var(--gold); }
+    .verse { font-size: 13px; color: var(--muted); font-style: italic; max-width: 360px; margin: 28px auto 0; }
+    .verse b { display: block; font-style: normal; font-weight: 700; color: var(--gold); font-size: 12px; margin-top: 4px; letter-spacing: .04em; }
+    .copy { font-size: 12px; color: #6f685f; margin-top: 18px; }
 
-    footer { text-align: center; margin-top: 40px; }
-    .verse { font-size: 13px; color: var(--muted); font-style: italic; max-width: 380px; margin: 0 auto; }
-    .verse b { display: block; font-style: normal; color: var(--accent); font-family: var(--mono); font-size: 12px; margin-top: 6px; }
-    .copy { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 20px; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
+    /* entrada suave */
+    .in { opacity: 0; transform: translateY(8px); animation: in .5s ease forwards; }
+    @keyframes in { to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
+      .in { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
   <main>
-    <header>
-      <svg class="cross" width="20" height="28" viewBox="0 0 20 28" aria-hidden="true">
-        <rect x="8" y="0" width="4" height="28" rx="1" fill="#08fc28" />
-        <rect x="0" y="7" width="20" height="4" rx="1" fill="#08fc28" />
-      </svg>
-      <img class="avatar" src="bruno-perfil.webp" alt="Foto de Bruno Marcos Luz" width="96" height="96" />
-      <p class="prompt">@brunomarcosluz<span class="caret"></span></p>
-      <h1>Bruno <span>Marcos Luz</span></h1>
-      <p class="role">Criador de conteúdo · Me acompanha nas redes</p>
+    <header class="in">
+      <div class="avatar-wrap">
+        <img class="avatar" src="bruno-perfil.webp" alt="Bruno Marcos Luz" width="120" height="120" />
+        <span class="cross" title="Cristão" aria-hidden="true">
+          <svg width="12" height="16" viewBox="0 0 12 16"><rect x="4.5" y="0" width="3" height="16" rx="1" fill="#f5b841"/><rect x="0" y="4" width="12" height="3" rx="1" fill="#f5b841"/></svg>
+        </span>
+      </div>
+      <h1>Bruno Marcos Luz</h1>
+      <p class="tagline">Crescer na carreira <em>sem perder o propósito.</em></p>
+      <ul class="topics" aria-label="Assuntos">
+        <li>Carreira</li><li>Tecnologia</li><li>Fé</li>
+      </ul>
     </header>
 
-    <section id="produtos-section" aria-labelledby="produtos-label">
-      <h2 class="label" id="produtos-label">produtos</h2>
-      <div class="products" id="produtos"></div>
-    </section>
+    <a class="primary in" id="primary" style="animation-delay:.08s"></a>
 
-    <section aria-labelledby="links-label">
-      <h2 class="label" id="links-label">me segue</h2>
+    <div id="produtos-topo"></div>
+
+    <section class="in" style="animation-delay:.16s" aria-labelledby="links-label">
+      <h2 class="label" id="links-label">Também estou aqui</h2>
       <ul class="links" id="links"></ul>
     </section>
 
-    <ul class="socials" id="socials" aria-label="Redes sociais"></ul>
+    <div id="produtos-baixo"></div>
 
-    <footer>
-      <p class="verse">"Tudo o que fizerem, façam de todo o coração, como para o Senhor, e não para os homens."<b>Colossenses 3:23</b></p>
+    <footer class="in" style="animation-delay:.24s">
+      <p class="contact" id="contato"></p>
+      <p class="verse">"Tudo o que fizerem, façam de todo o coração, como para o Senhor."<b>COLOSSENSES 3:23</b></p>
       <p class="copy">© <span id="ano"></span> Bruno Marcos Luz</p>
     </footer>
   </main>
 
   <script>
     /* =====================================================================
-       EDITE AQUI. Tudo que aparece na página vem destas três listas.
+       EDITE AQUI. Tudo que aparece na página vem destas listas.
        ===================================================================== */
 
-    // Produtos. Para vender: troque url por link do checkout (Hotmart, Kiwify, Stripe, WhatsApp...).
-    // Sem url = card aparece como "em breve". Lista vazia = seção some.
+    // Botão dourado do topo. Só um: é pra onde você MAIS quer mandar a galera.
+    const PRINCIPAL = {
+      titulo: "Assistir no YouTube",
+      sub: "Comece pelo vídeo mais recente",
+      url: "https://www.youtube.com/channel/UCMqHKG1_So1rEtcMTMJLqjA/videos",
+      icone: "youtube"
+    };
+
+    // Demais redes. Microcopy diz O QUE a pessoa encontra lá, não só o nome.
+    const LINKS = [
+      { titulo: "TikTok", sub: "Dicas rápidas de carreira", url: "https://www.tiktok.com/@brunomarcosluz", icone: "tiktok" },
+      { titulo: "X / Twitter", sub: "Pensamentos curtos e bastidores", url: "https://twitter.com/brunomarcosluz", icone: "x" },
+      { titulo: "LinkedIn", sub: "Carreira no mundo profissional", url: "https://www.linkedin.com/in/bruno-luz-comunicacao-desenvolvimento-tecnologia/", icone: "linkedin" },
+      { titulo: "Facebook", sub: "Comunidade e conversas", url: "https://www.facebook.com/bruno.luz.9828", icone: "facebook" }
+      // { titulo: "Instagram", sub: "Dia a dia e stories", url: "https://instagram.com/SEU_USUARIO", icone: "instagram" },
+    ];
+
+    // Produtos. Com url = card de venda e a seção SOBE pra logo abaixo do botão dourado.
+    // Sem url = teaser "em breve" no fim, mandando a galera se inscrever.
     const PRODUTOS = [
       // {
       //   nome: "Nome do produto",
-      //   descricao: "Uma linha dizendo o que a pessoa ganha.",
+      //   descricao: "O resultado que a pessoa leva, em uma linha.",
       //   preco: "R$ 97",
-      //   precoAntigo: "R$ 197",          // opcional
-      //   imagem: "assets/images/produto.png", // opcional
+      //   precoAntigo: "R$ 197",           // opcional
+      //   imagem: "produto.webp",           // opcional
       //   url: "https://pay.kiwify.com.br/xxxx",
-      //   cta: "Comprar"                   // opcional
+      //   cta: "Quero o meu"                // opcional
       // },
       {
-        nome: "Em breve",
-        descricao: "Produtos digitais chegando. Me segue pra não perder.",
-        preco: "",
-        url: ""
+        nome: "Algo novo vem aí",
+        descricao: "Quem é inscrito no canal fica sabendo primeiro.",
+        url: "",
+        aviso: { texto: "Ativar o sininho →", url: "https://www.youtube.com/channel/UCMqHKG1_So1rEtcMTMJLqjA?sub_confirmation=1" }
       }
     ];
 
-    // Botões grandes. destaque: true = borda verde.
-    const LINKS = [
-      { titulo: "YouTube", sub: "Vídeos completos", url: "https://www.youtube.com/channel/UCMqHKG1_So1rEtcMTMJLqjA", icone: "youtube", destaque: true },
-      { titulo: "TikTok", sub: "@brunomarcosluz", url: "https://www.tiktok.com/@brunomarcosluz", icone: "tiktok" },
-      { titulo: "X / Twitter", sub: "@brunomarcosluz", url: "https://twitter.com/brunomarcosluz", icone: "x" },
-      { titulo: "Facebook", sub: "Bruno Luz", url: "https://www.facebook.com/bruno.luz.9828", icone: "facebook" },
-      { titulo: "LinkedIn", sub: "Bruno Luz", url: "https://www.linkedin.com/in/bruno-luz-comunicacao-desenvolvimento-tecnologia/", icone: "linkedin" },
-      // { titulo: "Instagram", sub: "@SEU_USUARIO", url: "https://instagram.com/SEU_USUARIO", icone: "instagram" },
-      { titulo: "Parcerias e publis", sub: "brunomarcosluz@gmail.com", url: "mailto:brunomarcosluz@gmail.com", icone: "mail" }
-    ];
-
-    // Ícones pequenos acima do rodapé. Vazio = linha some.
-    const SOCIAIS = [];
+    // Contato para marcas. Fica discreto no rodapé.
+    const CONTATO = { texto: "Parcerias e publis:", email: "brunomarcosluz@gmail.com" };
 
     /* ===================================================================== */
 
     const ICONES = {
-      rocket: '<path d="M12 2c3.5 1.5 6 5 6 9.5L15.5 14h-7L6 11.5C6 7 8.5 3.5 12 2zm0 5.5a2 2 0 100 4 2 2 0 000-4zM8 15.5h8L14.5 19h-5L8 15.5zM10 20h4l-2 2.5L10 20zM5 12.5l2 2-2.5 4L3 17l2-4.5zm14 0l2 4.5-1.5 1.5-2.5-4 2-2z"/>',
       youtube: '<path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>',
       tiktok: '<path d="M19.6 6.7a4.8 4.8 0 01-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 11-2-2.7V9.5a6.3 6.3 0 105.4 6.2V8.8a8.2 8.2 0 003.8 1.2V6.7z"/>',
-      globe: '<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-3a15.7 15.7 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4a14 14 0 011.9 4h-3.8A14 14 0 0112 4zM4.3 14a8.2 8.2 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h3a15.7 15.7 0 001.4 3.6A8 8 0 015.1 16zm3-8h-3a8 8 0 014.4-3.6A15.7 15.7 0 008.1 8zM12 20a14 14 0 01-1.9-4h3.8A14 14 0 0112 20zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.2 5.6a15.7 15.7 0 001.4-3.6h3a8 8 0 01-4.4 3.6zm1.8-5.6a16.5 16.5 0 000-4h3.4a8.2 8.2 0 010 4h-3.4z"/>',
       linkedin: '<path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.8 3.8 0 013.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 110-4.2 2.1 2.1 0 010 4.2zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/>',
-      mail: '<path d="M2 4h20a2 2 0 012 2v12a2 2 0 01-2 2H2a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.5l10 6.2 10-6.2V6H2zm20 2.8l-10 6.2L2 8.8V18h20V8.8z"/>',
       x: '<path d="M18.2 2.2h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9.1L.8 2.2h7l4.8 6.4 5.6-6.4zm-1.2 18h1.9L7 4.1H5l12 16.1z"/>',
       facebook: '<path d="M24 12a12 12 0 10-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/>',
-      github: '<path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0012 .3z"/>',
       instagram: '<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/>',
-      whatsapp: '<path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 01-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM20.5 3.5A11.8 11.8 0 001.7 17.6L0 24l6.5-1.7A11.8 11.8 0 0024 12a11.7 11.7 0 00-3.5-8.5z"/>'
+      spark: '<path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6L12 1z"/>'
     };
-
-    const svg = (nome, cls = "") =>
-      `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome] || ICONES.globe}</svg>`;
+    const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[n] || ICONES.spark}</svg>`;
     const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const externo = url => /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
+    const ext = url => /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
 
-    // Produtos
-    const elProdutos = document.getElementById("produtos");
-    if (!PRODUTOS.length) {
-      document.getElementById("produtos-section").remove();
-    } else {
-      elProdutos.innerHTML = PRODUTOS.map(p => {
-        const tag = p.url ? "a" : "div";
-        const href = p.url ? ` href="${esc(p.url)}"${externo(p.url)}` : "";
-        const thumb = p.imagem
-          ? `<img src="${esc(p.imagem)}" alt="" loading="lazy" />`
-          : `<span class="ph">✦</span>`;
-        const preco = p.preco
-          ? `<span class="price">${p.precoAntigo ? `<s>${esc(p.precoAntigo)}</s>` : ""}${esc(p.preco)}</span>`
-          : "";
-        const cta = `<span class="cta">${esc(p.url ? (p.cta || "Comprar") : "Em breve")}</span>`;
-        return `<${tag} class="product${p.url ? "" : " soon"}"${href}>
-          ${thumb}
-          <div><div class="name">${esc(p.nome)}</div><div class="desc">${esc(p.descricao)}</div>
-          <div class="row">${preco}${cta}</div></div></${tag}>`;
-      }).join("");
-    }
+    // Principal
+    const p = document.getElementById("primary");
+    p.href = PRINCIPAL.url; p.target = "_blank"; p.rel = "noopener";
+    p.innerHTML = `<span class="ico">${svg(PRINCIPAL.icone)}</span>
+      <span class="txt"><span class="t">${esc(PRINCIPAL.titulo)}</span><span class="s">${esc(PRINCIPAL.sub)}</span></span>
+      <span class="go" aria-hidden="true">→</span>`;
 
-    // Links
+    // Redes
     document.getElementById("links").innerHTML = LINKS.map(l => `
-      <li><a class="btn${l.destaque ? " featured" : ""}" href="${esc(l.url)}"${externo(l.url)}>
-        ${svg(l.icone, "icon")}
-        <span class="txt"><span class="title">${esc(l.titulo)}</span>${l.sub ? `<span class="sub">${esc(l.sub)}</span>` : ""}</span>
-        <span class="arrow" aria-hidden="true">→</span>
+      <li><a class="btn" href="${esc(l.url)}"${ext(l.url)}>
+        <span class="ico">${svg(l.icone)}</span>
+        <span class="txt"><span class="t">${esc(l.titulo)}</span>${l.sub ? `<span class="s">${esc(l.sub)}</span>` : ""}</span>
+        <span class="go" aria-hidden="true">→</span>
       </a></li>`).join("");
 
-    // Sociais
-    if (!SOCIAIS.length) document.getElementById("socials").remove();
-    else document.getElementById("socials").innerHTML = SOCIAIS.map(s => `
-      <li><a href="${esc(s.url)}"${externo(s.url)} aria-label="${esc(s.nome)}" title="${esc(s.nome)}">${svg(s.icone)}</a></li>`).join("");
+    // Produtos: se tem algum à venda, sobe pro topo.
+    if (PRODUTOS.length) {
+      const aVenda = PRODUTOS.some(x => x.url);
+      const card = x => {
+        const thumb = x.imagem ? `<img src="${esc(x.imagem)}" alt="" loading="lazy" />` : `<span class="ph">${svg("spark")}</span>`;
+        const preco = x.preco ? `<span class="price">${x.precoAntigo ? `<s>${esc(x.precoAntigo)}</s>` : ""}${esc(x.preco)}</span>` : "";
+        if (x.url) {
+          return `<a class="product" href="${esc(x.url)}"${ext(x.url)}>${thumb}<div>
+            <div class="name">${esc(x.nome)}</div><div class="desc">${esc(x.descricao)}</div>
+            <div class="row">${preco}<span class="cta">${esc(x.cta || "Quero o meu")}</span></div></div></a>`;
+        }
+        const tag = x.aviso ? "a" : "div";
+        const href = x.aviso ? ` href="${esc(x.aviso.url)}"${ext(x.aviso.url)}` : "";
+        return `<${tag} class="product soon"${href}>${thumb}<div>
+          <div class="name">${esc(x.nome)}</div><div class="desc">${esc(x.descricao)}</div>
+          <div class="row">${x.aviso ? `<span class="cta">${esc(x.aviso.texto)}</span>` : ""}</div></div></${tag}>`;
+      };
+      const html = `<section class="in" style="animation-delay:.2s" aria-labelledby="prod-label">
+        <h2 class="label" id="prod-label">${aVenda ? "Meus produtos" : "Em breve"}</h2>
+        <div class="products">${PRODUTOS.map(card).join("")}</div></section>`;
+      document.getElementById(aVenda ? "produtos-topo" : "produtos-baixo").innerHTML = html;
+    }
 
+    // Contato
+    if (CONTATO.email) {
+      document.getElementById("contato").innerHTML =
+        `${esc(CONTATO.texto)} <a href="mailto:${esc(CONTATO.email)}">${esc(CONTATO.email)}</a>`;
+    }
     document.getElementById("ano").textContent = new Date().getFullYear();
   </script>
 </body>
