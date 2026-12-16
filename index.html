@@ -5,29 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Bruno Marcos Luz · Carreira, tecnologia e propósito</title>
   <meta name="description" content="Conteúdo sobre carreira, tecnologia e fé, direto e sem enrolação. Escolhe onde me acompanhar." />
-  <meta name="theme-color" content="#0c0b0a" />
+  <meta name="theme-color" content="#f5f7fa" />
   <meta property="og:title" content="Bruno Marcos Luz" />
   <meta property="og:description" content="Carreira, tecnologia e fé, direto e sem enrolação. Escolhe onde me acompanhar." />
   <meta property="og:image" content="https://brunomarcosluz.github.io/bruno-perfil.jpg" />
   <meta property="og:url" content="https://brunomarcosluz.github.io/" />
   <meta property="og:type" content="profile" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0b0a'/%3E%3Crect x='14' y='5' width='4' height='22' rx='1.5' fill='%23f5b841'/%3E%3Crect x='8' y='11' width='16' height='4' rx='1.5' fill='%23f5b841'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e40af'/%3E%3Crect x='14' y='5' width='4' height='22' rx='1.5' fill='%23ffffff'/%3E%3Crect x='8' y='11' width='16' height='4' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Paleta "Luz": preto quente + dourado. */
-      --bg: #0c0b0a;
-      --surface: #161412;
-      --surface-2: #1d1a17;
-      --border: #2b2723;
-      --text: #f7f3ec;
-      --muted: #a8a096;
-      --gold: #f5b841;
-      --gold-soft: #ffd77a;
-      --on-gold: #1a1206;
+      /* Paleta Ambitie (design-system-ambitie/tokens). */
+      --bg: #f5f7fa;        /* mist */
+      --surface: #ffffff;
+      --surface-2: #f5f7fa;
+      --border: #e2e6ee;    /* line */
+      --text: #111a33;      /* navy */
+      --muted: #535b6e;     /* slate */
+      --blue: #1e40af;
+      --blue-hover: #1a3796;
+      --on-blue: #ffffff;
+      --gold: #f5a623;
       --radius: 16px;
       --font: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
@@ -48,7 +49,7 @@
     body::before {
       content: ""; position: fixed; top: -220px; left: 50%;
       width: 720px; height: 620px; transform: translateX(-50%);
-      background: radial-gradient(closest-side, rgba(245,184,65,.22), rgba(245,184,65,.06) 55%, transparent);
+      background: radial-gradient(closest-side, rgba(30,64,175,.16), rgba(30,64,175,.05) 55%, transparent);
       pointer-events: none; z-index: 0;
     }
     main { position: relative; z-index: 1; width: 100%; max-width: 480px; }
@@ -58,7 +59,7 @@
     .avatar-wrap { position: relative; width: 120px; height: 120px; margin: 0 auto 22px; }
     .avatar-wrap::before {
       content: ""; position: absolute; inset: -4px; border-radius: 50%;
-      background: conic-gradient(from 200deg, var(--gold), var(--gold-soft), #b8801c, var(--gold));
+      background: conic-gradient(from 200deg, var(--blue), #4f75e0, var(--blue-hover), var(--blue));
     }
     .avatar {
       position: relative; width: 120px; height: 120px; border-radius: 50%;
@@ -66,36 +67,36 @@
     }
     .cross {
       position: absolute; right: 2px; bottom: 4px; width: 32px; height: 32px; border-radius: 50%;
-      background: var(--bg); display: grid; place-items: center; border: 2px solid var(--gold);
+      background: var(--surface); display: grid; place-items: center; border: 2px solid var(--blue); box-shadow: 0 2px 8px rgba(17,26,51,.15);
     }
     h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
     .tagline {
       font-size: 18px; font-weight: 600; color: var(--text); margin: 12px auto 0; max-width: 360px;
       line-height: 1.4; text-wrap: balance;
     }
-    .tagline em { font-style: normal; color: var(--gold); }
+    .tagline em { font-style: normal; color: var(--blue); }
     .topics { display: flex; justify-content: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; list-style: none; }
     .topics li {
       font-size: 13px; font-weight: 600; color: var(--muted);
-      padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: rgba(22,20,18,.7);
+      padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
     }
 
     /* ---------- CTA principal ---------- */
     .primary {
       margin-top: 32px; display: flex; align-items: center; gap: 14px;
       min-height: 68px; padding: 14px 18px;
-      background: var(--gold); color: var(--on-gold);
+      background: var(--blue); color: var(--on-blue);
       border-radius: var(--radius); text-decoration: none;
-      box-shadow: 0 10px 40px -12px rgba(245,184,65,.55);
+      box-shadow: 0 12px 32px -12px rgba(30,64,175,.6);
       transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
     }
-    .primary:hover { transform: translateY(-2px); background: var(--gold-soft); box-shadow: 0 16px 50px -12px rgba(245,184,65,.7); }
+    .primary:hover { transform: translateY(-2px); background: var(--blue-hover); box-shadow: 0 16px 40px -12px rgba(30,64,175,.7); }
     .primary:active { transform: translateY(0); }
-    .primary .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--on-gold); color: var(--gold); display: grid; place-items: center; flex-shrink: 0; }
+    .primary .ico { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.14); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
     .primary .ico svg { width: 22px; height: 22px; fill: currentColor; }
     .primary .txt { flex: 1; text-align: left; }
     .primary .t { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
-    .primary .s { display: block; font-size: 13px; font-weight: 600; opacity: .75; }
+    .primary .s { display: block; font-size: 13px; font-weight: 500; opacity: .85; }
     .primary .go { font-size: 20px; font-weight: 800; transition: transform .18s ease; }
     .primary:hover .go { transform: translateX(4px); }
 
@@ -108,17 +109,17 @@
       display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px 12px 12px;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       color: var(--text); text-decoration: none;
-      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
     }
-    .btn:hover { border-color: rgba(245,184,65,.6); background: var(--surface-2); transform: translateY(-1px); }
-    .btn .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; flex-shrink: 0; transition: background .18s ease, color .18s ease; }
-    .btn:hover .ico { background: var(--gold); color: var(--on-gold); }
+    .btn:hover { border-color: rgba(30,64,175,.4); transform: translateY(-1px); box-shadow: 0 8px 24px -10px rgba(30,64,175,.25); }
+    .btn .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); color: var(--blue); display: grid; place-items: center; flex-shrink: 0; transition: background .18s ease, color .18s ease; }
+    .btn:hover .ico { background: var(--blue); color: var(--on-blue); }
     .btn .ico svg { width: 20px; height: 20px; fill: currentColor; }
     .btn .txt { flex: 1; min-width: 0; }
     .btn .t { display: block; font-weight: 700; font-size: 15.5px; }
     .btn .s { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .btn .go { color: var(--muted); font-weight: 700; transition: color .18s ease, transform .18s ease; }
-    .btn:hover .go { color: var(--gold); transform: translateX(3px); }
+    .btn:hover .go { color: var(--blue); transform: translateX(3px); }
 
     /* ---------- produtos ---------- */
     .products { display: grid; gap: 12px; }
@@ -127,29 +128,29 @@
       padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       color: var(--text); text-decoration: none; transition: border-color .18s ease, transform .18s ease;
     }
-    a.product:hover { border-color: var(--gold); transform: translateY(-1px); }
+    a.product:hover { border-color: rgba(30,64,175,.4); transform: translateY(-1px); }
     .product img, .product .ph { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; background: var(--surface-2); }
     .product .ph { display: grid; place-items: center; color: var(--gold); }
     .product .ph svg { width: 28px; height: 28px; fill: currentColor; }
     .product .name { font-weight: 800; font-size: 15.5px; }
     .product .desc { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
     .product .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .price { font-size: 15px; font-weight: 800; color: var(--gold); }
+    .price { font-size: 15px; font-weight: 800; color: var(--blue); }
     .price s { color: var(--muted); font-weight: 500; font-size: 13px; margin-right: 6px; }
-    .cta { font-size: 13px; font-weight: 800; background: var(--gold); color: var(--on-gold); padding: 7px 12px; border-radius: 8px; }
-    .product.soon { border-style: dashed; }
-    .product.soon .cta { background: transparent; color: var(--gold); padding: 0; }
+    .cta { font-size: 13px; font-weight: 800; background: var(--blue); color: var(--on-blue); padding: 7px 12px; border-radius: 8px; }
+    .product.soon { border-style: dashed; border-color: #c9d1e0; }
+    .product.soon .cta { background: transparent; color: var(--blue); padding: 0; }
 
     /* ---------- rodapé ---------- */
     footer { margin-top: 44px; text-align: center; }
     .contact { font-size: 14px; color: var(--muted); }
-    .contact a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(245,184,65,.5); text-underline-offset: 3px; }
-    .contact a:hover { color: var(--gold); }
+    .contact a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(30,64,175,.4); text-underline-offset: 3px; }
+    .contact a:hover { color: var(--blue); }
     .verse { font-size: 13px; color: var(--muted); font-style: italic; max-width: 360px; margin: 28px auto 0; }
-    .verse b { display: block; font-style: normal; font-weight: 700; color: var(--gold); font-size: 12px; margin-top: 4px; letter-spacing: .04em; }
-    .copy { font-size: 12px; color: #6f685f; margin-top: 18px; }
+    .verse b { display: block; font-style: normal; font-weight: 700; color: var(--blue); font-size: 12px; margin-top: 4px; letter-spacing: .04em; }
+    .copy { font-size: 12px; color: #8a91a3; margin-top: 18px; }
 
-    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
     /* entrada suave */
     .in { opacity: 0; transform: translateY(8px); animation: in .5s ease forwards; }
@@ -166,7 +167,7 @@
       <div class="avatar-wrap">
         <img class="avatar" src="bruno-perfil.webp" alt="Bruno Marcos Luz" width="120" height="120" />
         <span class="cross" title="Cristão" aria-hidden="true">
-          <svg width="12" height="16" viewBox="0 0 12 16"><rect x="4.5" y="0" width="3" height="16" rx="1" fill="#f5b841"/><rect x="0" y="4" width="12" height="3" rx="1" fill="#f5b841"/></svg>
+          <svg width="12" height="16" viewBox="0 0 12 16"><rect x="4.5" y="0" width="3" height="16" rx="1" fill="#1e40af"/><rect x="0" y="4" width="12" height="3" rx="1" fill="#1e40af"/></svg>
         </span>
       </div>
       <h1>Bruno Marcos Luz</h1>
